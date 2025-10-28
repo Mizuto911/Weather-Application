@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="header-container">
+        <img src="img/weather-app-logo.png" alt="Weather App Logo" width="50" height="50">
+        <h1>Weather App</h1>
+    </header>
+
+    <main>
+        <div class="card">
+            <section class="intro"> 
+                <h2>Welcome to my Weather App!</h2>
+                <p>View Weather Condition all around the world.</p>
+            </section>
+
+            <section class="options-container">
+                <label for="search-mode">Select Search Mode:</label>
+                <div class="select-container">
+                    <select name="search-mode" class="select-box" id="search-mode">
+                        <optgroup label="Search Mode" id="options">
+                            <option value="coordinates">Coordinates</option>
+                            <option value="city-name">City Name</option>
+                        </optgroup>
+                    </select>
+                    <img src="img/arrow-drop-down.svg" alt="Drop Down" width="24" height="24">
+                </div>
+            </section>
+        </div>
+
+        <section class="list-container card">
+            <h2>Weather List</h2>
+            <div class="input-container">
+                <div class="coordinate-input">
+                    <label for="latitude-input">Latitude:</label><br>
+                    <input type="number" name="latitude" id="latitude-input" placeholder="in Decimal Degree">
+                    <p>Example: 14.0809332</p>
+                </div>
+                <div class="coordinate-input">
+                    <label for="longitude-input">Longitude:</label><br>
+                    <input type="number" name="longitude" id="longitude-input" placeholder="in Decimal Degree">
+                    <p>Example: 121.3221541</p>
+                </div>
+                <div class="city-name-input" hidden>
+                    <label for="city-name-input">City Name:</label><br>
+                    <input type="text" name="city-name" id="city-name-input" placeholder="City Name">
+                    <p>Example: San Pablo</p>
+                </div>
+                <button id="submit-btn">Find</button>
+            </div>
+            <ul class="weather-list" id="weather-list">
+                <!-- <li class="show animation">
+                    <div class="weather-container">
+                        <img src="img/example.png" alt="Weather Icon" width="50" height="50" id="condition-icon">
+                        <h3>City Name</h3>
+                        <div id="details">
+                            <p><strong>Country:</strong> Country Name</p>
+                            <p><strong>Region:</strong> 0.5</p>
+                            <p><strong>Condition:</strong> Partly Cloudy</p>
+                            <p><strong>Temperature:</strong> 38&deg;C</p>
+                            <p><strong>Humidity:</strong> 40%</p>
+                            <p><strong>Wind Speed:</strong> 11km/h</p>
+                        </div>
+                        <button id="delete-button"><img src="img/delete.png" alt="Delete Button" width="24" height="24"></button>
+                    </div>
+                </li> -->
+            </ul>
+            <p class="empty-prompt" id="empty-prompt" hidden>Empty List! Add some Cities!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2025 Masato Mizunuma</p>
+    </footer>
+
+    <div class="loading-bar" id="loading-bar" hidden>
+        <img src="img/progress-bar.png" alt="Loading Bar" width="150" height="150">
+     </div>
+
+    <div class="blank-toast animation">
+        <p class="toast-message">Toast Message</p>
+    </div>
+</body>
+</html>
